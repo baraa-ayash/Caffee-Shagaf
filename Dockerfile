@@ -43,8 +43,10 @@ RUN apt-get update && apt-get install -y \
    /etc/apache2/sites-available/000-default.conf \
    && sed -i 's|DocumentRoot /var/www/html|DocumentRoot /var/www/html/public|' \
   /etc/apache2/sites-available/000-default.conf \
-   && printf '\\n<Directory /var/www/html/public>\\nAllowOverride All\\nRequire all granted\\n</Directory>\\n' \
-   >> /etc/apache2/apache2.conf \
+  && echo '<Directory /var/www/html/public>' >> /etc/apache2/apache2.conf \
+&& echo 'AllowOverride All' >> /etc/apache2/apache2.conf \
+&& echo 'Require all granted' >> /etc/apache2/apache2.conf \
+&& echo '</Directory>' >> /etc/apache2/apache2.conf \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 
