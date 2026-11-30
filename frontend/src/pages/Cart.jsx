@@ -20,14 +20,14 @@ function Cart() {
 
           <div>
             <h3>{item.name}</h3>
-            <p>Price: ${Number(item.price).toFixed(2)}</p>
+            <p>Price: {Number(item.price).toFixed(2)}</p>
             <div className="quantity-controls">
               <button onClick={()=>decreaseQuantity(item.id)}>-</button>
               <span>{item.quantity}</span>
               <button onClick={()=>increaseQuantity(item.id)}>+</button>
             </div>
             <p>
-              Subtotal: ${(item.price * item.quantity).toFixed(2)}
+              Subtotal: {(item.price * item.quantity).toFixed(2)}
             </p>
           </div>
         </div>

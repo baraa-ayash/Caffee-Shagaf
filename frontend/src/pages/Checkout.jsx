@@ -80,7 +80,7 @@ function Checkout() {
               <div className="summary-item-info">
                 <h3>{item.name}</h3>
                 <p>Quantity : {item.quantity}</p>
-                <p>${(item.price * item.quantity).toFixed(2)}</p>
+                <p>{(item.price * item.quantity).toFixed(2)}</p>
               </div>
             </div>
            ))}
