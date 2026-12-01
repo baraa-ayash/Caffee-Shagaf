@@ -62,11 +62,14 @@ RUN composer install \
     --no-interaction \
     --optimize-autoloader
 
+RUN mkdir -p /var/www/html/storage/app/public/products \
+    && php artisan storage:link || true
+
 # Copy React build into Laravel public directory
 COPY --from=frontend-build /app/frontend/dist/ /var/www/html/public/
 
-RUN chown -R www-data:www-data storage bootstrap/cache \
-    && chmod -R 775 storage bootstrap/cache
+RUN chown -R www-data:www-data storage bootstrap/cache public/storage \
+    && chmod -R 775 storage bootstrap/cache public/storage
 
 EXPOSE 10000
 
